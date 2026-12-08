@@ -1,1 +1,8 @@
+#Ortogonalizzazione di Gram-Schmidt 
 https://www.youtube.com/watch?v=pAXtkA6EGVo
+
+#Creazione fattorizzazione QR
+https://www.youtube.com/watch?v=HFb1NlrAdu8
+
+#versione modificata, non esistono video che lo spieghino decentemente, vi allego questa chat
+https://share.gemini.google/LIQgf57gwUmF
