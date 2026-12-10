@@ -49,6 +49,3 @@ for i = 1:n
     end
 end
 end
-
-[Q, R] = qr_mgs(A);
-C = Q * R;

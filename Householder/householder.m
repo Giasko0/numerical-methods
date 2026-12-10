@@ -1,12 +1,12 @@
-clear; clc;
+function [Q, R] = householder(A)
+% HOUSEHOLDER Fattorizzazione QR completa tramite riflessioni di Householder.
+%   [Q, R] = householder(A) calcola la decomposizione A = Q * R di una
+%   matrice A di dimensioni m x n, dove:
+%     - Q (m x m) è ortogonale (Q' * Q = I_m)
+%     - R (m x n) è triangolare superiore
 
-rng(42);
-% se m>n matrice rettangolare alta
-m = 5;
-n = 3;
-
-% per numeri interi: A = randi([-10, 10], m, n);
-A = randn(m, n);
+% Estrazione delle dimensioni della matrice in ingresso
+[m, n] = size(A);
 
 % Q accumula il prodotto delle riflessioni ortogonali, R viene progressivamente triangolarizzata
 Q = eye(m);
@@ -48,28 +48,5 @@ for k = 1:min(m-1, n)
         Q(:, k:end) = Q(:, k:end) - (Q(:, k:end) * w) * (beta * w');
 
     end
-
-    fprintf('\nPasso k = %d: R = \n', k);
-    disp(R);
 end
-
-%% verifica finale dei risultati e confronto con lib ufficiale
-fprintf('\nMatrice ortogonale Q:\n');
-disp(Q);
-
-fprintf('\nMatrice triangolare superiore R:\n');
-disp(R);
-
-% verifica della ricostruzione: ||A - Q*R|| deve essere vicino alla precisione di macchina
-err_ricostruzione = norm(A - Q * R);
-
-% verifica dell'ortogonalità di Q: Q'*Q deve coincidere con l'identità
-err_ortogonalita = norm(Q' * Q - eye(m));
-
-% confronto con qr() di MATLAB: usiamo abs() perché la fattorizzazione QR è unica a meno del segno delle righe di R (e colonne di Q) e MATLAB può scegliere segni opposti rispetto alla nostra convenzione
-[~, R_matlab] = qr(A);
-diff_matlab = norm(abs(R) - abs(R_matlab));
-
-fprintf('\nErrore di ricostruzione ||A - Q*R||: %.2e\n', err_ricostruzione);
-fprintf('Errore di ortogonalità ||Q''*Q - I||: %.2e\n', err_ortogonalita);
-fprintf('Differenza rispetto a qr() di MATLAB: %.2e\n', diff_matlab);
+end

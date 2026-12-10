@@ -1,4 +1,4 @@
-5function [Q, R] = qr_cgs(A)
+function [Q, R] = qr_cgs(A)
 % QR_CGS Fattorizzazione QR ridotta tramite Classical Gram-Schmidt (CGS).
 %   [Q, R] = qr_cgs(A) calcola la decomposizione A = Q * R di una matrice A
 %   di dimensioni m x n (con m >= n e colonne linearmente indipendenti), dove:
@@ -45,5 +45,3 @@ for j = 1:n
 end
 end
 
-[Q, R] = qr_mgs(A);
-C = Q * R;

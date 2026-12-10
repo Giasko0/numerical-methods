@@ -27,7 +27,3 @@ else
     G = eye(2, 'like', x);
 end
 end
-
-% Esempio
-[Q, R] = givens_qr(A);
-C = Q * R;
