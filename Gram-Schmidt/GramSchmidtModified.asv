@@ -1,0 +1,37 @@
+function [Q, R] = qr_mgs(A)
+%   Nota numerica: a differenza di CGS, MGS aggiorna immediatamente le colonne
+%   successive sottraendo la componente lungo ciascun versore q_i appena
+%   calcolato. Questo riduce drasticamente l'accumulo di errori di
+%   arrotondamento e preserva molto meglio l'ortogonalità di Q.
+
+[m, n] = size(A);
+
+if m < n
+    error('qr_mgs:DimensionError', 'La matrice A deve avere m >= n.');
+end
+
+Q = zeros(m, n);
+R = zeros(n, n);
+
+V = A;
+
+for i = 1:n
+    R(i, i) = norm(V(:, i));
+
+    % Normalizzazione per ottenere l'i-esimo versore ortonormale q_i
+    Q(:, i) = V(:, i) / R(i, i);
+
+    % Aggiornamento immediato di tutte le colonne successive j = i+1, ..., n
+    % (saltato all'ultima iterazione i = n, dove non restano colonne a destra)
+    if i < n
+        % Calcolo vettorizzato della i-esima riga di R (elementi r_{ij} per j > i):
+        % proiettiamo le colonne residue V(:, i+1:n) sul versore q_i appena trovato
+        R(i, i+1:n) = Q(:, i)' * V(:, i+1:n);
+
+        % Sottrazione tramite prodotto esterno (rank-1 update):
+        % rimuoviamo da ogni colonna residua la componente lungo q_i prima
+        % di passare alle iterazioni successive
+        V(:, i+1:n) = V(:, i+1:n) - Q(:, i) * R(i, i+1:n);
+    end
+end
+end
