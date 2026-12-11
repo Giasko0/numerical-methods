@@ -1,5 +1,9 @@
 function res = my_fft(x)
     N = length(x); % Lunghezza del segnale
+
+    if mod(log2(N), 1) ~= 0 % Se N non è una potenza di 2, mostra un errore
+        error("La lunghezza del segnale non è una potenza di 2.")
+    end
     
     if N == 1 % Caso base
         res = x;
