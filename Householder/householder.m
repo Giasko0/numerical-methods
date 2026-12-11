@@ -1,14 +1,7 @@
 function [Q, R] = householder(A)
-% HOUSEHOLDER Fattorizzazione QR completa tramite riflessioni di Householder.
-%   [Q, R] = householder(A) calcola la decomposizione A = Q * R di una
-%   matrice A di dimensioni m x n, dove:
-%     - Q (m x m) è ortogonale (Q' * Q = I_m)
-%     - R (m x n) è triangolare superiore
 
-% Estrazione delle dimensioni della matrice in ingresso
 [m, n] = size(A);
 
-% Q accumula il prodotto delle riflessioni ortogonali, R viene progressivamente triangolarizzata
 Q = eye(m);
 R = A;
 
@@ -21,7 +14,6 @@ for k = 1:min(m-1, n)
     v = R(k:end, k);
 
     % scelta del segno per evitare la cancellazione numerica
-    % bisogna sommare v(1) e norm(v) con lo stesso segno per non sottrarre due numeri quasi uguali
     % settiamo anche theta a 1 se v(1) = 0 per evitare di moltiplicare per 0
     theta = sign(v(1));
     if theta == 0
@@ -35,7 +27,6 @@ for k = 1:min(m-1, n)
     % se w è nullo, il sottovettore v ha già tutti zeri sotto la diagonale, quindi saltiamo il passo per evitare una divisione per zero
     if norm(w) > 0
 
-        % scalare beta del riflettore P_k = I - beta * w * w'
         beta = 2 / (w' * w);
 
         % aggiorniamo R applicando la riflessione a sinistra sulla sottomatrice attiva B
@@ -43,8 +34,7 @@ for k = 1:min(m-1, n)
         u = w' * B;
         R(k:end, k:end) = B - (beta * w) * u;
 
-        % accumuliamo Q moltiplicando a destra sulle colonne attive: poiché A = Q*R e ad ogni passo moltiplichiamo a sinistra per P_k, abbiamo P_n*...*P_1*A = R
-        % Essendo ogni P_k simmetrica (P_k' = P_k) e ortogonale (P_k^-1 = P_k), invertendo il prodotto si ottiene Q = P_1 * P_2 * ... * P_n
+        % accumuliamo Q moltiplicando a destra sulle colonne attive
         Q(:, k:end) = Q(:, k:end) - (Q(:, k:end) * w) * (beta * w');
 
     end
